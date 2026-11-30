@@ -2,20 +2,23 @@
 #include <string.h> /* strdup */
 #include "lists.h"
 
-/**
- * add_node - adds new node at beginning of a list_t list
- * @head: address of head pointer
- * @str: string to copy into new node
- *
- * Return: address of new node, or NULL if it failed
+/*
  * list_t **head: a double pointer...
  * ...lets this function change head in main.
  * *head: real head, holding first node's address.
  * strdup (string duplicate):
  * copies the string into new malloc'd space,
  * so the node owns its own copy.
- * Order: make box → copy string →
- * count → fill box → link → move head.
+ * Order: make box -> copy string ->
+ * count -> fill box -> link -> move head.
+ */
+
+/**
+ * add_node - adds new node at beginning of a list_t list
+ * @head: address of head pointer
+ * @str: string to copy into new node
+ *
+ * Return: address of new node, or NULL if it failed
  */
 
 list_t *add_node(list_t **head, const char *str)
