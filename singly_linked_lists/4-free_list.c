@@ -4,9 +4,7 @@
 /**
  * free_list - frees a list_t list
  * @head: pointer to first node
- */
-
- /*
+ *
  * Compact version:
  * list_t *next;
  * while (head != NULL)
