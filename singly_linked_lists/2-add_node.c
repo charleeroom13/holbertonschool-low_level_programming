@@ -14,6 +14,8 @@
  * strdup (string duplicate):
  * copies the string into new malloc'd space,
  * so the node owns its own copy.
+ * Order: make box → copy string →
+ * count → fill box → link → move head.
  */
 
 list_t *add_node(list_t **head, const char *str)
