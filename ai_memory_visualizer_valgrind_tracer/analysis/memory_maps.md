@@ -104,10 +104,10 @@ main:  a ------------------------> H1 FREED
 - Early returns (lines 10 and 14) were not taken in this run.
 
 ## 3. AI Correction
-- AI said: "`b` unchanged after `free(a)`" so "b is dangling" (only b listed).
-- Why incomplete: AI missed that a and b hold the same address, and that block was freed, so a is also dangling after free(a).
-- Correction: After line 38, both a and b are dangling because both hold the address of a freed block. Dangling depends on what a pointer holds, not whether we use it (same address, dead block, neither reassigned).
-- Evidence (lines): Line 30 stores H1's address in `a`. Line 34 copies the address held by `a` into `b`, so both point to H1. Line 38 frees H1. No line after 38 assigns to `a` or `b`, so both still hold the old address, and `b` is then used on lines 40, 42, 44 and 45.
+- **AI said:** "`b` unchanged after `free(a)`" so "b is dangling" (only b listed).
+- **Why incomplete:** AI missed that a and b hold the same address, and that block was freed, so a is also dangling after free(a).
+- **Correction:** After line 38, both a and b are dangling because both hold the address of a freed block. Dangling depends on what a pointer holds, not whether we use it (same address, dead block, neither reassigned).
+- **Evidence (lines):** Line 30 stores H1's address in `a`. Line 34 copies the address held by `a` into `b`, so both point to H1. Line 38 frees H1. No line after 38 assigns to `a` or `b`, so both still hold the old address, and `b` is then used on lines 40, 42, 44 and 45.
 
 ### Extra notes
 - free(a) ends the lifetime of heap block H1.
