@@ -2,8 +2,8 @@
 
 ## Key
 - S = stack frame, H = heap block.
-- Stack: local variables live until their function or block ends.
-- Heap: blocks live from malloc until free.
+- **Stack:** local variables live until their function or block ends.
+- **Heap:** blocks live from malloc until free.
 - Addresses come from one macOS run and change between runs.
 
 ## 1. stack_example.c
@@ -98,7 +98,7 @@ main:  a ------------------------> H1 FREED
 | 45 | read b[3] | dangling | dangling | dead | none | use-after-free read |
 | 47 | main returns | gone | gone | dead | none | no leak, no double free |
 
-- Ownership: arr passes responsibility to a. C does not enforce this.
+- **Ownership:** arr passes responsibility to a. C does not enforce this.
 - Indexes 2 and 3 are in range (0-4). The bug is lifetime, not bounds.
 - My run printed b[2]=5 after free, not 22. The value cannot be relied on.
 - Early returns (lines 10 and 14) were not taken in this run.
@@ -115,4 +115,4 @@ main:  a ------------------------> H1 FREED
 - Naming only b is misleading because it suggests a is still safe to use (any use of either pointer after free is unsafe).
 - Right after line 38, a holds H1's old address (no longer valid). free gets a copy of the address, so it cannot reset a.
 - Moving free(a) below line 45, then set a and b to NULL leaves no unsafe use and no stale address (use first, free once, then clear every alias).
-- Analogy: copying the address written on a note is different from saying where the note is kept.
+- **Analogy:** copying the address written on a note is different from saying where the note is kept.
