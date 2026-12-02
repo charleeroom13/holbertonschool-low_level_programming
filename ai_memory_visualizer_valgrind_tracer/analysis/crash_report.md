@@ -4,7 +4,7 @@
 - **Program:** crash_example.c, built with `-Wall -Wextra -Werror -pedantic -std=gnu89 -g`.
 - **Crash:** a 4-byte write through a NULL pointer at line 32, `nums[0] = 42;`.
 - **Signal:** SIGSEGV. Exit status 139 = 128 + 11 (signal 11).
-- Run on macOS (zsh):
+- **Run on macOS (zsh):**
 ```text
 crash_example: deterministic NULL dereference (segmentation fault)
   requesting n=0
