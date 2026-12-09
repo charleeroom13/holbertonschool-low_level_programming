@@ -4,3 +4,4 @@
 - 1-dlistint_len.c: returns number of elements in doubly linked list.
 - 2-add_dnodeint.c: adds node at beginning of doubly linked list.
 - 3-add_dnodeint_end.c: adds node at end of doubly linked list.
+- 4-free_dlistint.c: frees doubly linked list.
