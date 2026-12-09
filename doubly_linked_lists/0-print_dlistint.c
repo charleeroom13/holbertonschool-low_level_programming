@@ -14,19 +14,15 @@ size_t print_dlistint(const dlistint_t *h)
 	/* count starts at 0 because we have not seen any node yet */
 	size_t count = 0;
 
-	/* NULL means no node, so loop ends after last node */
-	while (h != NULL)
+	while (h != NULL) /* NULL means no node, so loop ends after last node */
 	{
 		/* print format: %d prints an int */
 		/* h->n reads number inside node h points to */
 		printf("%d\n", h->n);
 
-		/* count one more node, because we just printed one */
-		count++;
-
-		/* move h to next node, like stepping to next room */
-		h = h->next;
+		count++; /* count one more node, because we just printed one */
+		h = h->next; /* move h to next node, like stepping to next room */
 	}
-	/* hand back total so caller knows the size */
-	return (count);
+
+	return (count); /* hand back total so caller knows the size */
 }
