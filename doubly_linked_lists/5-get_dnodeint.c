@@ -25,3 +25,13 @@ dlistint_t *get_dnodeint_at_index(dlistint_t *head, unsigned int index)
 
 	return (NULL);
 }
+
+/**
+ * Compact version:
+ * unsigned int i;
+ *
+ * for (i = 0; head != NULL; i++, head = head->next)
+ * 	if (i == index)
+ * 		return (head);
+ * return (NULL);
+ */
