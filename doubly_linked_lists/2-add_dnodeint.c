@@ -11,33 +11,23 @@
 
 dlistint_t *add_dnodeint(dlistint_t **head, const int n)
 {
-	/* new will point at node we are about to build */
-	dlistint_t *new;
+	dlistint_t *new; /* new will point at node we are about to build */
 
-	/* a NULL head means there is no list pointer to update */
-	if (head == NULL)
+	if (head == NULL) /* a NULL head means there is no list pointer to update */
 		return (NULL);
 
 	new = malloc(sizeof(dlistint_t));
-
 	if (new == NULL)
 		return (NULL);
 
 	new->n = n; /* store number in new node */
+	new->prev = NULL; /* new will be first, so nothing sits behind it */
+	new->next = *head; /* new looks forward to old first node (NULL if list is empty) */
 
-	/* new will be first, so nothing sits behind it */
-	new->prev = NULL;
-
-	/* new looks forward to old first node (NULL if list is empty) */
-	new->next = *head;
-
-	/* only if an old first node exists, make it look back at new */
-	if (*head != NULL)
+	if (*head != NULL) /* only if an old first node exists, make it look back at new */
 		(*head)->prev = new;
 
-	/* move caller's head pointer onto new */
-	*head = new;
+	*head = new; /* move caller's head pointer onto new */
 
-	/* hand back address of new node */
-	return (new);
+	return (new); /* hand back address of new node */
 }
