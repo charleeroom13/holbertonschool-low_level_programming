@@ -24,3 +24,12 @@ void free_dlistint(dlistint_t *head)
 		head = tmp;
 	}
 }
+
+/**
+ * Compact version:
+ * for (; head != NULL; head = tmp)
+ * {
+ * 	tmp = head->next;
+ * 	free(head);
+ * }
+ */
