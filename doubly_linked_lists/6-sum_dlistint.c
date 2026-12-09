@@ -23,3 +23,10 @@ int sum_dlistint(dlistint_t *head)
 
 	return (sum);
 }
+
+/**
+ * Compact version:
+ * for (; head != NULL; head = head->next)
+ * 	sum += head->n;
+ * return (sum);
+ */
