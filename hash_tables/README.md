@@ -7,3 +7,4 @@
 - 4-hash_table_get.c: retrieves value associated with key.
 - 5-hash_table_print.c: prints hash table.
 - 5-hash_table_print_compact.c uses a separator string instead of a flag.
+- 6-hash_table_delete.c: deletes hash table.
