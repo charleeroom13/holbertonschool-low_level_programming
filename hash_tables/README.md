@@ -4,3 +4,4 @@
 - 1-djb2.c: hash function using djb2 algorithm.
 - 2-key_index.c: gives index of key.
 - 3-hash_table_set.c: adds element to hash table.
+- 4-hash_table_get.c: retrieves value associated with key.
