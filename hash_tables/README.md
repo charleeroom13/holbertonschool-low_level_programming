@@ -5,3 +5,5 @@
 - 2-key_index.c: gives index of key.
 - 3-hash_table_set.c: adds element to hash table.
 - 4-hash_table_get.c: retrieves value associated with key.
+- 5-hash_table_print.c: prints hash table.
+- 5-hash_table_print_compact.c uses a separator string instead of a flag.
