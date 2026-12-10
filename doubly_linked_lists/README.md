@@ -7,3 +7,4 @@
 - 4-free_dlistint.c: frees doubly linked list.
 - 5-get_dnodeint.c: returns nth node of doubly linked list.
 - 6-sum_dlistint.c: returns sum of all data in doubly linked list.
+- 7-insert_dnodeint.c: inserts node at given position in doubly linked list.
