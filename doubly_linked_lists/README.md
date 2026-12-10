@@ -8,3 +8,4 @@
 - 5-get_dnodeint.c: returns nth node of doubly linked list.
 - 6-sum_dlistint.c: returns sum of all data in doubly linked list.
 - 7-insert_dnodeint.c: inserts node at given position in doubly linked list.
+- 8-delete_dnodeint.c: deletes node at given index of doubly linked list.
