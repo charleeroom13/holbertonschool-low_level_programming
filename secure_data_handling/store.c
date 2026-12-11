@@ -26,7 +26,6 @@ int store_add(store_t *st, session_t *s)
 	/* nothing was handed over, so nothing to free */
 	if (!s)
 		return (0);
-
 	/* from here, s is ours: store it or destroy it */
 	if (!st || !s->id)
 	{
@@ -38,7 +37,6 @@ int store_add(store_t *st, session_t *s)
 		/* this exact session is already stored: do not free it */
 		if (cur->sess == s)
 			return (0);
-
 		/* strcmp (string compare) gives 0 when ids match */
 		if (cur->sess && cur->sess->id &&
 				strcmp(cur->sess->id, s->id) == 0)
@@ -87,10 +85,10 @@ session_t *store_get(store_t *st, const char *id)
 }
 
 /**
- * store_delete - removes and destroys a session by id
+ * store_delete - removes a session from the store by id
  * @st: store
  * @id: id to delete
- * @out: optional, receives the session pointer
+ * @out: if not NULL, receives the session and the caller must free it
  *
  * Return: 1 if deleted, 0 if not found
  */
@@ -98,8 +96,12 @@ int store_delete(store_t *st, const char *id, session_t **out)
 {
 	node_t *cur, *prev;
 
+	/* clear out first, so the caller never holds a stale pointer */
+	if (out)
+		*out = NULL;
 	if (!st || !id)
 		return (0);
+	/* prev (previous) trails one node behind cur (current) */
 	prev = NULL;
 	cur = st->head;
 	while (cur)
@@ -107,14 +109,17 @@ int store_delete(store_t *st, const char *id, session_t **out)
 		if (cur->sess && cur->sess->id &&
 				strcmp(cur->sess->id, id) == 0)
 		{
-			/* unhook the node from the list before freeing it */
+			/* unlink: make the list skip over this node */
 			if (prev)
 				prev->next = cur->next;
 			else
 				st->head = cur->next;
+			/* out given: hand it over. No out: destroy it */
 			if (out)
 				*out = cur->sess;
-			session_destroy(cur->sess);
+			else
+				session_destroy(cur->sess);
+			/* the node belongs to the store: always free it */
 			free(cur);
 			return (1);
 		}
