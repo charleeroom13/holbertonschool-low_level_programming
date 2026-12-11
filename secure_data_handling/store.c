@@ -26,6 +26,7 @@ int store_add(store_t *st, session_t *s)
 	/* nothing was handed over, so nothing to free */
 	if (!s)
 		return (0);
+
 	/* from here, s is ours: store it or destroy it */
 	if (!st || !s->id)
 	{
@@ -37,11 +38,12 @@ int store_add(store_t *st, session_t *s)
 		/* this exact session is already stored: do not free it */
 		if (cur->sess == s)
 			return (0);
+
 		/* strcmp (string compare) gives 0 when ids match */
 		if (cur->sess && cur->sess->id &&
 				strcmp(cur->sess->id, s->id) == 0)
 		{
-			/* duplicate id: the new one will never be stored */
+			/* duplicate id: new one will never be stored */
 			session_destroy(s);
 			return (0);
 		}
@@ -75,7 +77,7 @@ session_t *store_get(store_t *st, const char *id)
 	cur = st->head;
 	while (cur)
 	{
-		/* only lends the pointer out: nothing is allocated */
+		/* only lends pointer out: nothing is allocated */
 		if (cur->sess && cur->sess->id &&
 				strcmp(cur->sess->id, id) == 0)
 			return (cur->sess);
@@ -96,11 +98,12 @@ int store_delete(store_t *st, const char *id, session_t **out)
 {
 	node_t *cur, *prev;
 
-	/* clear out first, so the caller never holds a stale pointer */
+	/* clear out first, so caller never holds a stale pointer */
 	if (out)
 		*out = NULL;
 	if (!st || !id)
 		return (0);
+
 	/* prev (previous) trails one node behind cur (current) */
 	prev = NULL;
 	cur = st->head;
@@ -109,17 +112,19 @@ int store_delete(store_t *st, const char *id, session_t **out)
 		if (cur->sess && cur->sess->id &&
 				strcmp(cur->sess->id, id) == 0)
 		{
-			/* unlink: make the list skip over this node */
+			/* unlink: make list skip over this node */
 			if (prev)
 				prev->next = cur->next;
 			else
 				st->head = cur->next;
+
 			/* out given: hand it over. No out: destroy it */
 			if (out)
 				*out = cur->sess;
 			else
 				session_destroy(cur->sess);
-			/* the node belongs to the store: always free it */
+
+			/* node belongs to store: always free it */
 			free(cur);
 			return (1);
 		}
@@ -140,13 +145,16 @@ void store_destroy(store_t *st)
 	/* no store at all: nothing to do */
 	if (!st)
 		return;
-	/* if already empty, head is NULL and the loop never runs */
+
+	/* if already empty, head is NULL and loop never runs */
 	while (st->head)
 	{
-		/* take the first node */
+		/* take first node */
 		cur = st->head;
+
 		/* unhook it first: head never points at freed memory */
 		st->head = cur->next;
+
 		/* safe even if sess is NULL (a half-filled node) */
 		session_destroy(cur->sess);
 		free(cur);
