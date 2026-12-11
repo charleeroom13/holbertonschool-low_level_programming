@@ -4,3 +4,4 @@
 - 1-print_rev_recursion.c: prints string in reverse using recursion.
 - 2-strlen_recursion.c: returns length of string using recursion.
 - 3-factorial.c: returns factorial of number, -1 if negative.
+- 4-pow_recursion.c: returns x to power of y, -1 if y negative.
