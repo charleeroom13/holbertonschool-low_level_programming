@@ -5,3 +5,4 @@
 - 2-strlen_recursion.c: returns length of string using recursion.
 - 3-factorial.c: returns factorial of number, -1 if negative.
 - 4-pow_recursion.c: returns x to power of y, -1 if y negative.
+- 5-sqrt_recursion.c: returns natural square root of number, -1 if none.
