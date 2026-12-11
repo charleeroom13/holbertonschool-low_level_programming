@@ -131,22 +131,24 @@ int store_delete(store_t *st, const char *id, session_t **out)
 
 /**
  * store_destroy - frees every node and session in the store
- * @st: store
+ * @st: store, left empty and ready to reuse
  */
 void store_destroy(store_t *st)
 {
-	node_t *cur, *next;
+	node_t *cur;
 
+	/* no store at all: nothing to do */
 	if (!st)
 		return;
-	cur = st->head;
-	while (cur)
+	/* if already empty, head is NULL and the loop never runs */
+	while (st->head)
 	{
-		/* save next before the node is freed */
-		next = cur->next;
+		/* take the first node */
+		cur = st->head;
+		/* unhook it first: head never points at freed memory */
+		st->head = cur->next;
+		/* safe even if sess is NULL (a half-filled node) */
 		session_destroy(cur->sess);
 		free(cur);
-		cur = next;
 	}
-	st->head = NULL;
 }
