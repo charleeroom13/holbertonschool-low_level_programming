@@ -12,53 +12,28 @@
  */
 ssize_t read_textfile(const char *filename, size_t letters)
 {
-	/* buffer: a tray to carry text from file to screen */
 	char *buffer;
-
-	/* fd = File Descriptor: ticket number of open file */
 	int fd;
 
-	/* ssize_t = Signed SIZE Type: a count that can also be -1 */
-	ssize_t got;
-	ssize_t sent;
+	/* start both at -1 (failed) until proven otherwise */
+	ssize_t got = -1, sent = -1;
 
-	/* NULL means no filename, so there is nothing to open */
 	if (filename == NULL)
 		return (0);
-
-	/* open to read only, because we never change the file */
 	fd = open(filename, O_RDONLY);
-	if (fd == -1)
-		return (0);
+	buffer = malloc(letters);
 
-	/* malloc = Memory Allocation: borrow space for the text */
-	buffer = malloc(sizeof(char) * letters);
-	if (buffer == NULL)
-	{
-		close(fd);
-		return (0);
-	}
+	/* each step only runs if the one before it worked */
+	if (fd != -1 && buffer != NULL)
+		got = read(fd, buffer, letters);
+	if (got != -1)
+		sent = write(STDOUT_FILENO, buffer, got);
 
-	/* copy up to "letters" bytes from file into tray */
-	got = read(fd, buffer, letters);
-
-	/* reading is done, so hand ticket back */
-	close(fd);
-	if (got == -1)
-	{
-		free(buffer);
-		return (0);
-	}
-
-	/* send only what was read, which may be less than asked */
-	sent = write(STDOUT_FILENO, buffer, got);
-
-	/* give borrowed memory back to avoid a leak */
+	/* freeing NULL is safe, so no check is needed */
 	free(buffer);
+	if (fd != -1)
+		close(fd);
 
-	/* a failed (-1) or short write counts as failure */
-	if (sent != got)
-		return (0);
-
-	return (sent);
+	/* condition ? value if yes : value if no */
+	return (sent != -1 && sent == got ? sent : 0);
 }
