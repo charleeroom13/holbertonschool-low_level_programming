@@ -1,6 +1,6 @@
-#include <fcntl.h>
-#include <stdlib.h>
-#include <unistd.h>
+#include <fcntl.h> /* gives open() and O_* constants */
+#include <stdlib.h> /* gives malloc() and free() */
+#include <unistd.h> /* gives read(), write(), and close() */
 #include "main.h"
 
 /**
